@@ -1,0 +1,35 @@
+{
+  "name": "portfolio-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "remotion:render:webm": "remotion render src/remotion/index.ts EntryLeafBackground public/assets/entry-leaf-bg.webm --codec=vp8 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --port=3100 --overwrite",
+    "remotion:render:mp4": "remotion render src/remotion/index.ts EntryLeafBackground public/assets/entry-leaf-bg.mp4 --codec=h264 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --port=3100 --overwrite",
+    "remotion:render": "npm run remotion:render:webm && npm run remotion:render:mp4"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.105.4",
+    "animal-island-ui": "^0.9.1",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.462",
+    "@remotion/renderer": "^4.0.462",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "pg": "^8.20.0",
+    "remotion": "^4.0.462",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
