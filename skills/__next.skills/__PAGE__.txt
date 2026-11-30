@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
 2:I[47257,["/xiaoha-portfolio-site/_next/static/chunks/0yxuyuturs-p-.js","/xiaoha-portfolio-site/_next/static/chunks/0xi7pcg.85zwr.js","/xiaoha-portfolio-site/_next/static/chunks/0d3shmwh5_nmn.js"],"ClientPageRoot"]
-3:I[30815,["/xiaoha-portfolio-site/_next/static/chunks/0yxuyuturs-p-.js","/xiaoha-portfolio-site/_next/static/chunks/0xi7pcg.85zwr.js","/xiaoha-portfolio-site/_next/static/chunks/0d3shmwh5_nmn.js","/xiaoha-portfolio-site/_next/static/chunks/0q073fl4.z1zp.js","/xiaoha-portfolio-site/_next/static/chunks/0bpeyp3.8dwa6.js"],"default"]
+3:I[30815,["/xiaoha-portfolio-site/_next/static/chunks/0yxuyuturs-p-.js","/xiaoha-portfolio-site/_next/static/chunks/0xi7pcg.85zwr.js","/xiaoha-portfolio-site/_next/static/chunks/0d3shmwh5_nmn.js","/xiaoha-portfolio-site/_next/static/chunks/0q073fl4.z1zp.js","/xiaoha-portfolio-site/_next/static/chunks/0fyaphs2.gp_i.js"],"default"]
 6:I[97367,["/xiaoha-portfolio-site/_next/static/chunks/0yxuyuturs-p-.js","/xiaoha-portfolio-site/_next/static/chunks/0xi7pcg.85zwr.js","/xiaoha-portfolio-site/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/xiaoha-portfolio-site/_next/static/chunks/0q073fl4.z1zp.js","async":true}],["$","script","script-1",{"src":"/xiaoha-portfolio-site/_next/static/chunks/0bpeyp3.8dwa6.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mu1_3b_D6qj5BUkc4HnMm"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/xiaoha-portfolio-site/_next/static/chunks/0q073fl4.z1zp.js","async":true}],["$","script","script-1",{"src":"/xiaoha-portfolio-site/_next/static/chunks/0fyaphs2.gp_i.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"ogXp1I4S1Vt6biNSGaCTA"}
 4:{}
 5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
 8:null
