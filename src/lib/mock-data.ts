@@ -179,6 +179,14 @@ export const worksMock: Work[] = [
     description: "渲染效果与剪辑节奏测试样片。",
     video_url: `${SITE_BASE_PATH}/assets/videos/XuanRan-11.mp4`,
   },
+  {
+    title: "医疗内容样片",
+    type: "医疗 / 短视频",
+    role: "策划 / 拍摄 / 剪辑",
+    result: "医疗内容案例",
+    description: "医疗类内容制作样片。",
+    video_url: `${SITE_BASE_PATH}/assets/videos/YiLiao-JieJiu.mp4`,
+  },
 ];
 
 export const accountsMock: Account[] = [
