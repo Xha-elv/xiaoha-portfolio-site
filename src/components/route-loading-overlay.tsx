@@ -13,22 +13,43 @@ export function startEnterTransition() {
 export function RouteLoadingOverlay() {
   const pathname = usePathname();
   const transitioningRef = useRef(false);
+  const fallbackTimerRef = useRef<number | null>(null);
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(false);
+
+  const isHomePath = (currentPath: string) => {
+    const normalized = currentPath.replace(/\/+$/, "") || "/";
+    return normalized === "/home" || normalized.endsWith("/home");
+  };
 
   useEffect(() => {
     const onStart = () => {
       transitioningRef.current = true;
       setMounted(true);
       setActive(true);
+
+      fallbackTimerRef.current = window.setTimeout(() => {
+        transitioningRef.current = false;
+        setMounted(false);
+      }, 3200);
     };
 
     window.addEventListener(ENTER_EVENT, onStart);
-    return () => window.removeEventListener(ENTER_EVENT, onStart);
+    return () => {
+      window.removeEventListener(ENTER_EVENT, onStart);
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
-    if (!transitioningRef.current || pathname !== "/home") return;
+    if (!transitioningRef.current || !isHomePath(pathname)) return;
+
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
 
     const reveal = window.setTimeout(() => {
       setActive(false);
