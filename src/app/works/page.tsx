@@ -138,7 +138,7 @@ function FilmCover({ work, index }: { work: Work; index: number }) {
               src={work.video_url}
               muted
               playsInline
-              preload="none"
+              preload="metadata"
               crossOrigin="anonymous"
               poster={posterSrc || undefined}
               onLoadedMetadata={prepareFrame}
