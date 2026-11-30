@@ -1,11 +1,22 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Card, Divider } from "animal-island-ui";
 import { SiteShell } from "@/components/site-shell";
 import { skillsMock } from "@/lib/mock-data";
 import { getSkills } from "@/lib/content";
 import { useContentList, useSiteSettings } from "@/lib/use-content";
+
+const SKILL_THEMES = [
+  { accent: "#4f9b70", soft: "#e3f3e9" },
+  { accent: "#4f88bd", soft: "#e4eef9" },
+  { accent: "#cf7f42", soft: "#fbeadb" },
+  { accent: "#bd6386", soft: "#fae6ee" },
+  { accent: "#7669bd", soft: "#ebe8fa" },
+  { accent: "#a9871f", soft: "#f8f0d3" },
+  { accent: "#c1654f", soft: "#fae6e0" },
+  { accent: "#6f9b3a", soft: "#eef5e0" },
+];
 
 export default function SkillsPage() {
   const settings = useSiteSettings();
@@ -23,9 +34,19 @@ export default function SkillsPage() {
             const skillKey = String(skill.id ?? `index-${index}`);
             const isActive = activeSkill === skillKey;
             const detailId = `skill-detail-${skill.id ?? index}`;
+            const theme = SKILL_THEMES[index % SKILL_THEMES.length];
 
             return (
-              <div key={`${skill.name}-${index}`} className={`skill-row${isActive ? " skill-row-open" : ""}`}>
+              <div
+                key={`${skill.name}-${index}`}
+                className={`skill-row${isActive ? " skill-row-open" : ""}`}
+                style={
+                  {
+                    "--skill-accent": theme.accent,
+                    "--skill-accent-soft": theme.soft,
+                  } as CSSProperties
+                }
+              >
                 <button
                   type="button"
                   className="skill-trigger"
@@ -33,7 +54,10 @@ export default function SkillsPage() {
                   aria-controls={isActive ? detailId : undefined}
                   onClick={() => setActiveSkill(isActive ? null : skillKey)}
                 >
-                  <span>{skill.name}</span>
+                  <span className="skill-name">
+                    <span className="skill-dot" aria-hidden="true" />
+                    {skill.name}
+                  </span>
                   <span className="skill-trigger-icon" aria-hidden="true">
                     +
                   </span>
