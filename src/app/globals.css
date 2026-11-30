@@ -8,23 +8,10 @@ body {
   background: #7dc395;
 }
 
-/* 背景漂移改用 GPU 合成的 transform，避免每帧重绘整页 */
-body::before {
-  content: "";
-  position: fixed;
-  top: -25%;
-  left: -25%;
-  width: 150%;
-  height: 150%;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat;
-  animation: bgDrift 90s linear infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
+/* 触摸设备上关闭背景位移动画，避免滚动时整屏重绘掉帧 */
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .ai-main-full,
+  .entry-wrap {
     animation: none;
   }
 }
@@ -113,7 +100,8 @@ body::before {
 .ai-main-full {
   margin-left: 176px;
   min-height: 100vh;
-  background: transparent;
+  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
+  animation: bgScroll 80s linear infinite;
   position: relative;
   overflow: auto;
 }
@@ -1180,7 +1168,8 @@ body::before {
 .entry-wrap {
   min-height: 100vh;
   padding: 0;
-  background: transparent;
+  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
+  animation: bgScroll 80s linear infinite;
   position: relative;
   overflow: hidden;
 }
@@ -1246,9 +1235,9 @@ body::before {
   pointer-events: none;
 }
 
-@keyframes bgDrift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-220px, -140px, 0); }
+@keyframes bgScroll {
+  0% { background-position: 100% 0%; }
+  100% { background-position: 0% 100%; }
 }
 
 @keyframes leafMoveA {
