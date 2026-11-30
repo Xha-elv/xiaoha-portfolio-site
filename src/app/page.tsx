@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button, Typewriter } from "animal-island-ui";
 import { startEnterTransition } from "@/components/route-loading-overlay";
 import { useSiteSettings } from "@/lib/use-content";
+import { SITE_BASE_PATH } from "@/lib/site-config";
 
 export default function EntryPage() {
   const [loadingMounted, setLoadingMounted] = useState(false);
@@ -33,7 +34,7 @@ export default function EntryPage() {
               开始使用 →
             </Button>
           </section>
-          <img className="entry-animal" src="/assets/animal_icon-DLUazIlq.png" alt="动物小岛伙伴" />
+          <img className="entry-animal" src={`${SITE_BASE_PATH}/assets/animal_icon-DLUazIlq.png`} alt="动物小岛伙伴" />
         </div>
       </main>
     </div>

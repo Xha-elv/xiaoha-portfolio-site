@@ -5,7 +5,7 @@ body {
 }
 
 body {
-  background: url("/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
+  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
   animation: bgScroll 80s linear infinite;
 }
 
@@ -93,7 +93,7 @@ body {
 .ai-main-full {
   margin-left: 176px;
   min-height: 100vh;
-  background: url("/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
+  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
   animation: bgScroll 80s linear infinite;
   position: relative;
   overflow: auto;
@@ -207,7 +207,7 @@ body {
   border-radius: 38px;
   background:
     linear-gradient(rgba(125, 195, 149, 0.9), rgba(125, 195, 149, 0.9)),
-    url("/assets/home_bg-CzHux1Sq.webp") repeat;
+    url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") repeat;
   background-size: auto, 420px auto;
   animation: bgScroll 80s linear infinite;
   overflow: hidden;
@@ -962,7 +962,7 @@ body {
 .entry-wrap {
   min-height: 100vh;
   padding: 0;
-  background: url("/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
+  background: url("/xiaoha-portfolio-site/assets/home_bg-CzHux1Sq.webp") 0 0 / auto repeat, #7dc395;
   animation: bgScroll 80s linear infinite;
   position: relative;
   overflow: hidden;

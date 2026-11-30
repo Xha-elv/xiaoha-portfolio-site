@@ -1,3 +1,5 @@
+import { SITE_BASE_PATH } from "@/lib/site-config";
+
 export type OrderedItem = { id?: number; display_order?: number };
 export type Work = OrderedItem & {
   title: string;
@@ -242,19 +244,19 @@ export const profileMediaMock: ProfileMedia[] = [
     slot: "avatar",
     title: "小哈动森形象",
     caption: "小哈的动森风格形象",
-    image_url: "/assets/profile/xiaoha-animal-character.png",
+    image_url: `${SITE_BASE_PATH}/assets/profile/xiaoha-animal-character.png`,
   },
   {
     slot: "life",
     title: "生活照片",
     caption: "现实世界采样，可以替换成生活照或摄影作品",
-    image_url: "/assets/profile/xiaoha-reference.jpg",
+    image_url: `${SITE_BASE_PATH}/assets/profile/xiaoha-reference.jpg`,
   },
   {
     slot: "decor",
     title: "小岛装饰",
     caption: "中间可以继续穿插项目截图、摄影作品或游戏战绩图",
-    image_url: "/assets/animal_icon-DLUazIlq.png",
+    image_url: `${SITE_BASE_PATH}/assets/animal_icon-DLUazIlq.png`,
   },
 ];
 

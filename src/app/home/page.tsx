@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button, Card, Divider, Icon, Select, Typewriter, type IconName } from "animal-island-ui";
 import { SiteShell } from "@/components/site-shell";
 import { getAbilityTags, getContacts, getExperiences, getProfileGames, getProfileItems, getProfileMedia, getProfileTextBlocks } from "@/lib/content";
+import { SITE_BASE_PATH } from "@/lib/site-config";
 import {
   abilityTagsMock,
   contactsMock,
@@ -134,7 +135,7 @@ export default function Home() {
           <ProfileFields title="音乐与电影" items={profileCulture} />
 
           <article className="profile-block profile-signpost profile-block-right">
-            <img className="profile-signpost-art" src="/assets/profile/island-construction-sign.png" alt="小岛告示牌" />
+            <img className="profile-signpost-art" src={`${SITE_BASE_PATH}/assets/profile/island-construction-sign.png`} alt="小岛告示牌" />
             <div className="profile-signpost-content">
               <p className="profile-kicker">{outroBlock.kicker}</p>
               <h3>{outroBlock.title}</h3>
