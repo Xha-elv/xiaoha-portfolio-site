@@ -1,0 +1,88 @@
+﻿GitHub Pages / npm network diagnose
+Time: 05/17/2026 14:26:55
+PowerShell: 5.1.19041.4291
+Output: E:\Ai work\11\network_output
+
+[DNS]
+服务器:  public1.alidns.com
+Address:  223.5.5.5
+
+名称:    guokaigdg.github.io
+Addresses:  2606:50c0:8001::153
+	  2606:50c0:8002::153
+	  2606:50c0:8003::153
+	  2606:50c0:8000::153
+	  185.199.110.153
+	  185.199.109.153
+	  185.199.108.153
+	  185.199.111.153
+服务器:  public1.alidns.com
+Address:  223.5.5.5
+
+名称:    registry.npmjs.org
+Addresses:  2606:4700::6810:422
+	  2606:4700::6810:a22
+	  2606:4700::6810:822
+	  2606:4700::6810:722
+	  2606:4700::6810:222
+	  2606:4700::6810:922
+	  2606:4700::6810:122
+	  2606:4700::6810:22
+	  2606:4700::6810:322
+	  2606:4700::6810:622
+	  2606:4700::6810:522
+	  2606:4700::6810:b22
+	  104.16.6.34
+	  104.16.0.34
+	  104.16.4.34
+	  104.16.9.34
+	  104.16.1.34
+	  104.16.10.34
+	  104.16.2.34
+	  104.16.3.34
+	  104.16.5.34
+	  104.16.7.34
+	  104.16.8.34
+	  104.16.11.34
+
+[NPM]
+npm version: 11.12.1
+npm registry: https://registry.npmjs.org/
+
+[TEST] GitHub Pages entry HTML
+URL: https://guokaigdg.github.io/animal-island-ui/
+OK length=597
+
+[DOWNLOAD] GitHub Pages CSS asset
+URL: https://guokaigdg.github.io/animal-island-ui/assets/index-CfXis768.css
+OK saved=E:\Ai work\11\network_output\index-CfXis768.css size=23771
+
+[DOWNLOAD] GitHub Pages JS asset
+URL: https://guokaigdg.github.io/animal-island-ui/assets/index-BoSb6nTE.js
+OK saved=E:\Ai work\11\network_output\index-BoSb6nTE.js size=139631
+
+[TEST] npm registry latest metadata
+URL: https://registry.npmjs.org/animal-island-ui/latest
+OK length=2530
+
+[NPM META]
+latest version: 0.9.1
+tarball: https://registry.npmjs.org/animal-island-ui/-/animal-island-ui-0.9.1.tgz
+
+[DOWNLOAD] npm tarball latest
+URL: https://registry.npmjs.org/animal-island-ui/-/animal-island-ui-0.9.1.tgz
+OK saved=E:\Ai work\11\network_output\animal-island-ui-latest.tgz size=8223649
+
+[TEST] npmmirror metadata test
+URL: https://registry.npmmirror.com/animal-island-ui/latest
+OK length=7058
+
+[RESULT HINTS]
+1. If GitHub Pages entry HTML is OK, GitHub Pages is not blocked.
+2. If CSS/JS asset download is OK, you already have the page assets.
+3. If registry.npmjs.org fails but npmmirror succeeds, switch npm registry to npmmirror.
+4. If both npm registries fail, check proxy/VPN/DNS/firewall.
+5. If npm command is missing, install Node.js LTS.
+
+Done. Report saved to:
+E:\Ai work\11\network_output\network_report.txt
