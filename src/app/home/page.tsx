@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button, Card, Divider, Icon, Select, Typewriter, type IconName } from "animal-island-ui";
 import { SiteShell } from "@/components/site-shell";
 import { getAbilityTags, getContacts, getExperiences, getProfileGames, getProfileItems, getProfileMedia, getProfileTextBlocks } from "@/lib/content";
+import { islandCaptionsMock } from "@/lib/island-captions";
 import { SITE_BASE_PATH } from "@/lib/site-config";
 import {
   abilityTagsMock,
@@ -142,6 +143,29 @@ export default function Home() {
               <p>{outroBlock.body}</p>
             </div>
           </article>
+        </div>
+      </section>
+
+      <Divider type="wave-yellow" />
+
+      <section className="home-section caption-section">
+        <div className="home-section-title caption-section-title">
+          <Icon name="icon-chat" size={28} bounce />
+          <h2>小岛文字漂流瓶</h2>
+        </div>
+        <p className="caption-section-intro">
+          这些是从我的抖音内容里整理出来的标题与文案，像漂流瓶一样放在岛上。
+        </p>
+        <div className="island-caption-grid">
+          {islandCaptionsMock.map((caption) => (
+            <article className="island-caption-card" key={caption.index}>
+              <img src={caption.image_url} alt={caption.title} loading="lazy" />
+              <div>
+                <small>{String(caption.index).padStart(2, "0")}</small>
+                <p>{caption.title}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

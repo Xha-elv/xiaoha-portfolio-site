@@ -780,6 +780,87 @@ body {
   text-align: center;
 }
 
+.caption-section {
+  margin-top: 38px;
+}
+
+.caption-section-title {
+  justify-content: center;
+}
+
+.caption-section-intro {
+  max-width: 680px;
+  margin: -4px auto 18px;
+  color: #725d42;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.island-caption-grid {
+  columns: 3 260px;
+  column-gap: 16px;
+}
+
+.island-caption-card {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 5px solid #e8df73;
+  border-radius: 18px;
+  background: #fffef4;
+  color: #725d42;
+  box-shadow: 0 6px 0 rgba(84, 53, 28, 0.16), 0 14px 24px rgba(84, 53, 28, 0.12);
+}
+
+.island-caption-card:nth-child(3n + 2) {
+  background: #e8f7ef;
+  border-color: #a8d5bc;
+}
+
+.island-caption-card:nth-child(3n + 3) {
+  background: #fff0ca;
+  border-color: #f1c36a;
+}
+
+.island-caption-card img {
+  width: 72px;
+  height: 96px;
+  display: block;
+  border: 2px solid #c8bea8;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #e8f7ef;
+}
+
+.island-caption-card small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #28bfb0;
+  color: #fffef4;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.island-caption-card p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .notice-board {
   padding: 24px;
   border-radius: 24px;
@@ -1110,6 +1191,19 @@ body {
 
   .film-search > span {
     justify-self: start;
+  }
+
+  .island-caption-grid {
+    columns: 1;
+  }
+
+  .island-caption-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .island-caption-card img {
+    width: 64px;
+    height: 88px;
   }
 
   .entry-title {
