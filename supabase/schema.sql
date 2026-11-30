@@ -31,6 +31,7 @@ create table if not exists public.skills (
   id bigint generated always as identity primary key,
   display_order integer,
   name text not null,
+  description text,
   created_at timestamptz not null default now()
 );
 
@@ -124,6 +125,7 @@ alter table public.works add column if not exists cover_url text;
 alter table public.works add column if not exists video_url text;
 alter table public.accounts add column if not exists display_order integer;
 alter table public.skills add column if not exists display_order integer;
+alter table public.skills add column if not exists description text;
 alter table public.photos add column if not exists display_order integer;
 alter table public.games add column if not exists display_order integer;
 alter table public.profile_items add column if not exists display_order integer;

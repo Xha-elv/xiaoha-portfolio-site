@@ -11,7 +11,7 @@ export type Work = OrderedItem & {
   video_url?: string;
 };
 export type Account = OrderedItem & { platform: string; name: string; followers: string; note: string };
-export type Skill = OrderedItem & { name: string };
+export type Skill = OrderedItem & { name: string; description?: string };
 export type Photo = OrderedItem & { category: string; description: string };
 export type Game = OrderedItem & { name: string; rank: string; focus: string };
 export type Experience = OrderedItem & {
@@ -196,14 +196,46 @@ export const accountsMock: Account[] = [
 ];
 
 export const skillsMock: Skill[] = [
-  { name: "短视频脚本" },
-  { name: "分镜与节奏" },
-  { name: "商业口播" },
-  { name: "调色" },
-  { name: "PR/AE" },
-  { name: "DaVinci" },
-  { name: "AIGC 提效" },
-  { name: "灯光布置" },
+  {
+    name: "短视频脚本",
+    description:
+      "从选题、钩子到结构收尾，按平台节奏拆解脚本。擅长把产品卖点或人物故事压缩进 30–90 秒，先抓住注意力，再给信息和情绪落点。",
+  },
+  {
+    name: "分镜与节奏",
+    description:
+      "把脚本拆成可拍摄的镜头清单，控制景别、机位和剪辑点。习惯用节奏表对齐画面与音乐，让成片在前 3 秒立住、后面不塌。",
+  },
+  {
+    name: "AI",
+    description:
+      "熟悉主流 AI 工具在内容生产中的实际用法：选题发散、脚本辅助、素材生成与效率优化。重点不是工具本身，而是把 AI 接进稳定的工作流。",
+  },
+  {
+    name: "调色",
+    description:
+      "根据题材和平台风格做基础校正与风格化调色，统一肤色、环境和画面情绪。能做清新日系、胶片感、商业质感等常见方向。",
+  },
+  {
+    name: "剪映",
+    description:
+      "熟练使用剪映完成短视频剪辑、字幕、音效、转场和导出。适合快速出片和矩阵化内容生产，能在效率和质量之间找平衡。",
+  },
+  {
+    name: "DaVinci",
+    description:
+      "用 DaVinci Resolve 做精剪、调色和交付，适合对画面质感和色彩一致性要求更高的项目。熟悉节点调色、示波器和多版本输出。",
+  },
+  {
+    name: "AIGC 提效",
+    description:
+      "把 AIGC 接进选题、脚本、分镜、配音、素材和后期环节，搭可复用的生产流程。目标是在保证风格统一的前提下，把单条内容的生产时间压下来。",
+  },
+  {
+    name: "灯光布置",
+    description:
+      "根据人物、产品和场景设计基础布光，控制主光、辅光、轮廓光和背景层次。能在有限设备条件下做出干净、有质感的画面。",
+  },
 ];
 
 export const photosMock: Photo[] = [
