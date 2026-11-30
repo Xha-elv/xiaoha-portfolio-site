@@ -100,21 +100,21 @@ export default function Home() {
           </article>
 
           <figure className="profile-block profile-block-image profile-block-right profile-main-image">
-            <img src={avatarMedia.image_url} alt={avatarMedia.title} />
+            <img src={avatarMedia.image_url} alt={avatarMedia.title} loading="lazy" decoding="async" />
             <figcaption>{avatarMedia.caption}</figcaption>
           </figure>
 
           <ProfileFields title="基础信息" items={profileBasics} />
 
           <figure className="profile-block profile-block-image profile-block-left profile-life-image">
-            <img src={lifeMedia.image_url} alt={lifeMedia.title} />
+            <img src={lifeMedia.image_url} alt={lifeMedia.title} loading="lazy" decoding="async" />
             <figcaption>{lifeMedia.caption}</figcaption>
           </figure>
 
           <ProfileFields title="兴趣与能力" items={profileInterests} />
 
           <figure className="profile-block profile-icon-showcase profile-block-right">
-            <img src={decorMedia.image_url} alt={decorMedia.title} />
+            <img src={decorMedia.image_url} alt={decorMedia.title} loading="lazy" decoding="async" />
             <figcaption>{decorMedia.caption}</figcaption>
           </figure>
 
@@ -136,7 +136,15 @@ export default function Home() {
           <ProfileFields title="音乐与电影" items={profileCulture} />
 
           <article className="profile-block profile-signpost profile-block-right">
-            <img className="profile-signpost-art" src={`${SITE_BASE_PATH}/assets/profile/island-construction-sign.png`} alt="小岛告示牌" />
+            <img
+              className="profile-signpost-art"
+              src={`${SITE_BASE_PATH}/assets/profile/island-construction-sign.webp`}
+              alt="小岛告示牌"
+              width={900}
+              height={900}
+              loading="lazy"
+              decoding="async"
+            />
             <div className="profile-signpost-content">
               <p className="profile-kicker">{outroBlock.kicker}</p>
               <h3>{outroBlock.title}</h3>
@@ -159,7 +167,7 @@ export default function Home() {
         <div className="island-caption-grid">
           {islandCaptionsMock.map((caption) => (
             <article className="island-caption-card" key={caption.index}>
-              <img src={caption.image_url} alt={caption.title} loading="lazy" />
+              <img src={caption.image_url} alt={caption.title} loading="lazy" decoding="async" />
               <div>
                 <small>{String(caption.index).padStart(2, "0")}</small>
                 <p>{caption.title}</p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 import { Footer, Icon, type IconName } from "animal-island-ui";
-import { useSiteSettings } from "@/lib/use-content";
+import { useSiteSettings, prefetchContent } from "@/lib/use-content";
 
 const baseLinks = [
   { href: "/home", labelKey: "navHome", icon: "icon-map" },
@@ -35,7 +35,14 @@ export function SiteShell({ children, current }: { children: ReactNode; current:
             <section className="ai-menu-group" key={group.title}>
               <p className="ai-menu-title">{group.title}</p>
               {group.items.map((item) => (
-                <Link key={item.href} href={item.href} className={`ai-nav-link ${current === item.href ? "active" : ""}`}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`ai-nav-link ${current === item.href ? "active" : ""}`}
+                  onMouseEnter={() => prefetchContent(item.href)}
+                  onFocus={() => prefetchContent(item.href)}
+                  onTouchStart={() => prefetchContent(item.href)}
+                >
                   <Icon name={item.icon} size={18} className="ai-nav-icon" />
                   <span>{settings[item.labelKey]}</span>
                 </Link>

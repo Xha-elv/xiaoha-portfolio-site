@@ -34,7 +34,15 @@ export default function EntryPage() {
               开始使用 →
             </Button>
           </section>
-          <img className="entry-animal" src={`${SITE_BASE_PATH}/assets/animal_icon-DLUazIlq.png`} alt="动物小岛伙伴" />
+          <img
+            className="entry-animal"
+            src={`${SITE_BASE_PATH}/assets/animal_icon-DLUazIlq.webp`}
+            alt="动物小岛伙伴"
+            width={640}
+            height={415}
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </main>
     </div>

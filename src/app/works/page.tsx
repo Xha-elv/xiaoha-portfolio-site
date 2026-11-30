@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Card, Divider, Icon, Input, Modal } from "animal-island-ui";
 import { SiteShell } from "@/components/site-shell";
 import { Work, worksMock } from "@/lib/mock-data";
@@ -11,11 +11,37 @@ type VideoOrientation = "landscape" | "portrait";
 
 function FilmCover({ work, index }: { work: Work; index: number }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const coverRef = useRef<HTMLDivElement | null>(null);
   const previewTimerRef = useRef<number | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const [generatedCover, setGeneratedCover] = useState<string>("");
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [orientation, setOrientation] = useState<VideoOrientation>("portrait");
   const posterSrc = generatedCover || work.cover_url || "";
+
+  // 视频卡片进入视口附近才加载，避免一次拉 14 个视频的元数据
+  useEffect(() => {
+    const el = coverRef.current;
+    if (!el || !work.video_url || shouldLoad) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [work.video_url, shouldLoad]);
 
   const stopPreview = () => {
     if (previewTimerRef.current) {
@@ -91,23 +117,35 @@ function FilmCover({ work, index }: { work: Work; index: number }) {
   };
 
   return (
-    <div className={`film-cover ${orientation === "landscape" ? "film-cover-landscape" : "film-cover-portrait"}`} onMouseEnter={startPreview} onMouseLeave={stopPreview}>
+    <div
+      ref={coverRef}
+      className={`film-cover ${orientation === "landscape" ? "film-cover-landscape" : "film-cover-portrait"}`}
+      onMouseEnter={() => {
+        setShouldLoad(true);
+        startPreview();
+      }}
+      onMouseLeave={stopPreview}
+    >
       {work.video_url ? (
         <>
-          {posterSrc ? <img className="film-cover-poster" src={posterSrc} alt={`${work.title}封面`} /> : null}
-          <video
-            ref={videoRef}
-            className={`film-cover-video ${isPreviewing ? "previewing" : ""}`}
-            src={work.video_url}
-            muted
-            playsInline
-            preload="metadata"
-            crossOrigin="anonymous"
-            poster={posterSrc || undefined}
-            onLoadedMetadata={prepareFrame}
-            onSeeked={captureFrame}
-            onEnded={stopPreview}
-          />
+          {posterSrc ? (
+            <img className="film-cover-poster" src={posterSrc} alt={`${work.title}封面`} loading="lazy" decoding="async" />
+          ) : null}
+          {shouldLoad ? (
+            <video
+              ref={videoRef}
+              className={`film-cover-video ${isPreviewing ? "previewing" : ""}`}
+              src={work.video_url}
+              muted
+              playsInline
+              preload="none"
+              crossOrigin="anonymous"
+              poster={posterSrc || undefined}
+              onLoadedMetadata={prepareFrame}
+              onSeeked={captureFrame}
+              onEnded={stopPreview}
+            />
+          ) : null}
           {!posterSrc ? (
             <div className="film-cover-placeholder">
               <Icon name={index % 2 ? "icon-design" : "icon-camera"} size={58} bounce />
@@ -117,7 +155,7 @@ function FilmCover({ work, index }: { work: Work; index: number }) {
           <span className="film-preview-tip">悬停预览 10s</span>
         </>
       ) : work.cover_url ? (
-        <img src={work.cover_url} alt={`${work.title}封面`} />
+        <img src={work.cover_url} alt={`${work.title}封面`} loading="lazy" decoding="async" />
       ) : (
         <div className="film-cover-placeholder">
           <Icon name={index % 2 ? "icon-design" : "icon-camera"} size={58} bounce />
@@ -264,7 +302,7 @@ export default function WorksPage() {
                   className={activeOrientation === "landscape" ? "film-video-landscape" : "film-video-portrait"}
                 />
               ) : activeWork.cover_url ? (
-                <img src={activeWork.cover_url} alt={`${activeWork.title}封面`} />
+                <img src={activeWork.cover_url} alt={`${activeWork.title}封面`} loading="lazy" decoding="async" />
               ) : (
                 <div className="film-player-placeholder">
                   <Icon name="icon-camera" size={72} bounce />
